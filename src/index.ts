@@ -2,6 +2,7 @@ import type { Core } from '@strapi/strapi';
 import { DRINK_CATEGORIES, HAPPY_HOUR_CATEGORIES, MENU_CATEGORIES } from './seed/menuData';
 import { existsSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { applyTexasMenus } from './updates/applyTexasMenus';
 
 const TEST_CONTACT_EMAIL = 'savannah@andrewandsavannahconsulting.com';
 const LEGACY_CONTACT_EMAIL = 'Management@kitchenmasterga.com';
@@ -709,8 +710,13 @@ export default {
       }
     }
 
-    // Backfill existing seeded items without overwriting allergen/location choices an editor has made.
-    const categoriesForBackfill = await strapi.documents('api::menu-category.menu-category').findMany({
+    // The original seed backfill predates the owner-reviewed restaurant menus.
+    // Once those menus are imported, empty allergen selections and restaurant
+    // assignments are editorial content, not missing seed data to regenerate.
+    const importedMenu = await strapi.documents('api::menu-category.menu-category').findFirst({
+      filters: { slug: { $in: ['suwanee-food-appetizers', 'frisco-food-appetizers', 'southlake-food-appetizers'] } },
+    });
+    const categoriesForBackfill = importedMenu ? [] : await strapi.documents('api::menu-category.menu-category').findMany({
       limit: 500,
       populate: {
         locations: true,
@@ -969,5 +975,6 @@ export default {
         }
       }
     }
+    await applyTexasMenus(strapi);
   },
 };

@@ -1,0 +1,464 @@
+{
+  "key": "texas-menu-documents-2026-12-02-v1",
+  "sources": [
+    "Full Menu Southlake.pdf (20 pages)",
+    "Full Menu Frisco.pdf (1 dumpling page only)",
+    "Drink Menu Southlake.pdf (9 pages)",
+    "Drink Menu Frisco.pdf (9 pages)",
+    "Catering Menu Frisco.pdf (1 page)",
+    "Kids_Menu_Frisco.jpg",
+    "Happy_Hour_Southlake.png"
+  ],
+  "reviewNotes": [
+    "Compared all supplied menu pages to the existing import. Unchanged food and drink entries retain their images, allergen assignments, and document IDs.",
+    "The supplied Frisco full-menu PDF contains only one dumpling page. Other existing Frisco food categories are preserved.",
+    "Retired offers are unpublished, not deleted. This update is applied once so later CMS edits remain authoritative."
+  ],
+  "categories": [
+    {
+      "slug": "frisco-food-hand-made-dumplings",
+      "data": {},
+      "items": [
+        {
+          "matchName": "Shrimp Shumai",
+          "data": {
+            "price": "13.50"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "frisco-food-kids-menu",
+      "data": {
+        "note": "$11.50 per set · Choose one main dish · All sets include a drink, fries, and a treat."
+      },
+      "items": []
+    },
+    {
+      "slug": "southlake-food-handmade-dumplings",
+      "data": {},
+      "items": [
+        {
+          "matchName": "Black Pepper Wagyu Dumpling",
+          "data": {
+            "description": "5PC · Pan-fried dumpling · Wagyu"
+          }
+        },
+        {
+          "matchName": "Golden Pork Belly Bao",
+          "data": {
+            "description": "Chashu pork belly · Yuzu slaw · Pan-fried bun"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "southlake-food-the-wok",
+      "data": {},
+      "items": [
+        {
+          "matchName": "Miso Cod",
+          "data": {
+            "name": "Golden Miso Black Cod",
+            "description": "5 oz miso cod · Seasonal vegetable"
+          }
+        },
+        {
+          "matchName": "Black Pepper Steak",
+          "data": {
+            "description": "8 oz SRF American Wagyu Zabuton · Black pepper sauce · Substitute 6 oz Kagoshima A5 Wagyu +24"
+          }
+        },
+        {
+          "matchName": "Garlic String Beans",
+          "data": {
+            "description": "String beans · Garlic · Scallion · Minced pork · Soy glaze"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "southlake-food-sashimi-nigiri",
+      "data": {
+        "note": "Sashimi (3 pc, just fish) / Nigiri (2 pc, fish on rice)"
+      },
+      "items": []
+    },
+    {
+      "slug": "southlake-food-classic-rolls",
+      "data": {},
+      "items": [
+        {
+          "matchName": "Traditional Maki",
+          "data": {
+            "description": "Tuna · Yellowtail scallion · Tuna belly scallion · Salmon · Cucumber · Avocado · Sweet gourd (not gluten-free)"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "southlake-drink-soft-drinks",
+      "data": {},
+      "items": [
+        {
+          "matchName": "Fountain Drink",
+          "data": {
+            "description": "Refillable · Coke · Coke Zero · Sprite · Lemonade · Blue Powerade · Diet Coke · Orange Fanta · Barq’s Root Beer · Dr. Pepper"
+          }
+        },
+        {
+          "matchName": "Taiwanese Soda",
+          "data": {
+            "description": "Honey Wintermelon · Apple Sidra · Taiwanese Root Beer"
+          }
+        },
+        {
+          "matchName": "Acqua Panna",
+          "data": {
+            "name": "Saratoga Water",
+            "description": "Sparkling or still"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "southlake-drink-beer-n-more",
+      "data": {},
+      "items": [
+        {
+          "matchName": "Sapporo",
+          "data": {
+            "description": "Draft · 16 oz"
+          }
+        },
+        {
+          "matchName": "Asahi",
+          "data": {
+            "description": "Draft · 16 oz"
+          }
+        },
+        {
+          "matchName": "Modelo",
+          "data": {
+            "description": "Draft · 16 oz"
+          }
+        },
+        {
+          "matchName": "Michelob Ultra",
+          "data": {
+            "price": "7.50 / 16oz",
+            "description": "Draft · 16 oz",
+            "sortOrder": 4
+          }
+        },
+        {
+          "matchName": "Corona Extra",
+          "data": {
+            "description": "Bottle"
+          }
+        },
+        {
+          "matchName": "Shiner Bock",
+          "data": {
+            "description": "Bottle"
+          }
+        },
+        {
+          "matchName": "Coors Lite",
+          "data": {
+            "description": "Bottle"
+          }
+        },
+        {
+          "matchName": "Deep Ellum Ipa",
+          "data": {
+            "description": "Bottle"
+          }
+        },
+        {
+          "matchName": "Stella Artois",
+          "data": {
+            "description": "Bottle"
+          }
+        },
+        {
+          "matchName": "Heinken-0",
+          "data": {
+            "name": "Heineken 0.0",
+            "description": "Nonalcoholic · Bottle"
+          }
+        },
+        {
+          "matchName": "Soju (Jinro)",
+          "data": {
+            "description": "Bottle · Strawberry or white grape"
+          }
+        },
+        {
+          "matchName": "Bud Light",
+          "data": {
+            "name": "Bud Light",
+            "price": "7.00",
+            "description": "Bottle",
+            "sortOrder": 8
+          }
+        },
+        {
+          "matchName": "Miller",
+          "data": {
+            "name": "Miller",
+            "price": "7.00",
+            "description": "Bottle",
+            "sortOrder": 9
+          }
+        },
+        {
+          "matchName": "Kirin",
+          "data": {
+            "name": "Kirin",
+            "price": "6.50",
+            "description": "Bottle",
+            "sortOrder": 10
+          }
+        },
+        {
+          "matchName": "Heineken",
+          "data": {
+            "name": "Heineken",
+            "price": "7.50",
+            "description": "Bottle",
+            "sortOrder": 13
+          }
+        }
+      ],
+      "unpublishItems": [
+        "Angry Orchard"
+      ]
+    },
+    {
+      "slug": "southlake-drink-red-wine",
+      "data": {},
+      "items": [
+        {
+          "matchName": "Austin Hope Cabernet Sauvignon",
+          "data": {
+            "price": "14.00 / 90.00",
+            "description": "Glass / 1 L bottle · Full-bodied, dark fruit, smooth finish."
+          }
+        },
+        {
+          "matchName": "Caymus Cabernet Sauvignon California",
+          "data": {
+            "name": "Caymus Cabernet Sauvignon California",
+            "price": "19.00 / 58.00",
+            "description": "Glass / 750 ml bottle · Full-bodied, lush, dark berries, velvety tannins, oak-spiced finish.",
+            "sortOrder": 3
+          }
+        }
+      ],
+      "unpublishItems": [
+        "Bezel Cabernet Sauvignon"
+      ]
+    },
+    {
+      "slug": "southlake-drink-liquor",
+      "data": {},
+      "items": [
+        {
+          "matchName": "Bacardi",
+          "data": {
+            "price": "8.00 / 2oz"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "happy-hour-sips-southlake",
+      "data": {
+        "name": "Happy Hour Drinks",
+        "note": "Every day · 2:30–6:00 PM · Southlake only · Cannot be combined with any other offers."
+      },
+      "items": [
+        {
+          "matchName": "Domestic Bottle",
+          "data": {
+            "name": "Domestic Bottle",
+            "price": "4",
+            "description": "Happy-hour price",
+            "sortOrder": 1
+          }
+        },
+        {
+          "matchName": "All Draft Beer",
+          "data": {
+            "name": "All Draft Beer",
+            "price": "5",
+            "description": "Happy-hour price",
+            "sortOrder": 2
+          }
+        },
+        {
+          "matchName": "Signature Drink",
+          "data": {
+            "name": "Signature Drink",
+            "price": "$3.00 off",
+            "description": "Discount on signature drinks",
+            "sortOrder": 3
+          }
+        },
+        {
+          "matchName": "Austin Hope Cabernet Sauvignon",
+          "data": {
+            "name": "Austin Hope Cabernet Sauvignon",
+            "price": "9",
+            "description": "Happy-hour price",
+            "sortOrder": 4
+          }
+        },
+        {
+          "matchName": "Daou Chardonnay",
+          "data": {
+            "name": "Daou Chardonnay",
+            "price": "8",
+            "description": "Happy-hour price",
+            "sortOrder": 5
+          }
+        }
+      ],
+      "unpublishItems": [
+        "Sapporo",
+        "House Sake",
+        "Flavored Mojito",
+        "Yuzu Sake Mojito",
+        "Oolong Whisperer"
+      ]
+    },
+    {
+      "slug": "frisco-food-catering",
+      "data": {
+        "name": "Catering",
+        "menuType": "food",
+        "note": "Freshly prepared catering trays. Serving staff is not provided.",
+        "sortOrder": 95
+      },
+      "items": [
+        {
+          "matchName": "Crab Rangoon Tray",
+          "data": {
+            "name": "Crab Rangoon Tray",
+            "price": "32",
+            "description": "18 pieces",
+            "sortOrder": 1
+          }
+        },
+        {
+          "matchName": "Egg Roll Party Tray",
+          "data": {
+            "name": "Egg Roll Party Tray",
+            "price": "35",
+            "description": "10 chicken egg rolls + 10 vegetable egg rolls",
+            "sortOrder": 2
+          }
+        },
+        {
+          "matchName": "Wing and Fries",
+          "data": {
+            "name": "Wing and Fries",
+            "price": "42",
+            "description": "12 combo wings and fries",
+            "sortOrder": 3
+          }
+        },
+        {
+          "matchName": "Assorted Dumpling Tray",
+          "data": {
+            "name": "Assorted Dumpling Tray",
+            "price": "45",
+            "description": "10 vegan + 10 pork & shrimp + 10 chicken & vegetable dumplings",
+            "sortOrder": 4
+          }
+        },
+        {
+          "matchName": "Panfried Buns",
+          "data": {
+            "name": "Panfried Buns",
+            "price": "40",
+            "description": "16 pan-fried pork buns",
+            "sortOrder": 5
+          }
+        },
+        {
+          "matchName": "Chicken Stir-fry",
+          "data": {
+            "name": "Chicken Stir-fry",
+            "price": "37",
+            "description": "Any chicken stir-fry entrée · Red Pepper Chicken +4 · Taiwanese Chicken Nugget +4",
+            "sortOrder": 6
+          }
+        },
+        {
+          "matchName": "Pork Stir-fry",
+          "data": {
+            "name": "Pork Stir-fry",
+            "price": "40",
+            "description": "Any pork stir-fry entrée · Salt & Pepper Pork Chop +4",
+            "sortOrder": 7
+          }
+        },
+        {
+          "matchName": "Beef Stir-fry",
+          "data": {
+            "name": "Beef Stir-fry",
+            "price": "50",
+            "description": "Any beef stir-fry entrée · Black Pepper Beef +20",
+            "sortOrder": 8
+          }
+        },
+        {
+          "matchName": "Vegetable Stir-fry",
+          "data": {
+            "name": "Vegetable Stir-fry",
+            "price": "32",
+            "description": "Any vegetable stir-fry entrée",
+            "sortOrder": 9
+          }
+        },
+        {
+          "matchName": "Seafood Tray",
+          "data": {
+            "name": "Seafood Tray",
+            "price": "50",
+            "description": "Any seafood stir-fry entrée",
+            "sortOrder": 10
+          }
+        },
+        {
+          "matchName": "Starch Stir-fry",
+          "data": {
+            "name": "Starch Stir-fry",
+            "price": "40",
+            "description": "Choice of lo-mein or fried rice · Vegetable +5 · Chicken +7 · Pork +9 · Beef +12 · Seafood +12",
+            "sortOrder": 11
+          }
+        }
+      ]
+    }
+  ],
+  "unpublishCategories": [
+    "happy-hour-bites-southlake"
+  ],
+  "sections": [
+    {
+      "location": "southlake",
+      "sectionKey": "happy-hour",
+      "data": {
+        "body": "Every day · 2:30–6:00 PM. Happy-hour drinks at Kitchen Master Southlake.",
+        "items": [
+          "Southlake location only",
+          "Cannot be combined with any other offers",
+          "Must be 21+ for alcoholic beverages"
+        ]
+      }
+    }
+  ]
+}
