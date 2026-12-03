@@ -12,7 +12,11 @@
     "start": "strapi start",
     "strapi": "strapi",
     "upgrade": "npx @strapi/upgrade latest",
-    "upgrade:dry": "npx @strapi/upgrade latest --dry"
+    "upgrade:dry": "npx @strapi/upgrade latest --dry",
+    "postinstall": "patch-package --error-on-fail",
+    "test:security": "node --test tests/security-backports.test.cjs",
+    "prebuild": "npm run test:security",
+    "audit:security": "npm audit --json"
   },
   "dependencies": {
     "@strapi/database": "^5.65.0",
@@ -20,6 +24,7 @@
     "@strapi/plugin-users-permissions": "^5.65.0",
     "@strapi/strapi": "^5.65.0",
     "better-sqlite3": "12.8.0",
+    "patch-package": "8.0.1",
     "pg": "^8.23.0",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
@@ -46,6 +51,15 @@
     "glob@>=9": "15.0.0",
     "minimatch@>=7": "11.0.8",
     "tar": "8.1.0",
-    "ws": "8.23.0"
+    "ws": "8.23.0",
+    "ai": {
+      "zod": "4.6.7"
+    },
+    "@ai-sdk/provider-utils": {
+      "zod": "4.6.7"
+    },
+    "@ai-sdk/gateway": {
+      "zod": "4.6.7"
+    }
   }
 }
