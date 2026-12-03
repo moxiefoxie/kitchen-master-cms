@@ -87,7 +87,7 @@ module.exports = {
     const router = () => strapi.plugin('magic-mail').service('email-router');
     const designer = () => strapi.plugin('magic-mail').service('email-designer');
     const db = (uid) => strapi.db.query(uid);
-    const activeAccount = () => db(ACCOUNT).findOne({ where: { isActive: true }, select: ['id', 'fromEmail'] });
+    const activeAccount = () => db(ACCOUNT).findOne({ where: { isActive: true }, orderBy: [{ isPrimary: 'desc' }, { id: 'desc' }], select: ['id', 'fromEmail'] });
     const siteUrl = () => (process.env.FRONTEND_URL || '').replace(/\/$/, '');
     function unsubscribeUrl(subscriber) {
       if (!/^https?:\/\//.test(siteUrl())) throw new Error('FRONTEND_URL is required for unsubscribe links.');
