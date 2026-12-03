@@ -64,6 +64,8 @@
     },
     "@ai-sdk/gateway": {
       "zod": "4.6.7"
-    }
+    },
+    "lodash": "4.18.1",
+    "lodash-es": "4.18.1"
   }
 }
