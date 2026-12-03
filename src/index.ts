@@ -4,6 +4,7 @@ import { existsSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { applyTexasMenus } from './updates/applyTexasMenus';
 import { pruneTexasMenus } from './updates/pruneTexasMenus';
+import { pruneSuwaneeMenus } from './updates/pruneSuwaneeMenus';
 
 const TEST_CONTACT_EMAIL = 'savannah@andrewandsavannahconsulting.com';
 const LEGACY_CONTACT_EMAIL = 'Management@kitchenmasterga.com';
@@ -978,5 +979,6 @@ export default {
     }
     await applyTexasMenus(strapi);
     await pruneTexasMenus(strapi);
+    await pruneSuwaneeMenus(strapi);
   },
 };

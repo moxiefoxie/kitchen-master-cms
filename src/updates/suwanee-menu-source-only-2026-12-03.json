@@ -1,0 +1,130 @@
+{
+  "key": "suwanee-menu-source-only-2026-12-03-v1",
+  "sources": [
+    "Full Menu Suwanee.pdf",
+    "Seasonal Menu Suwanee.pdf",
+    "Drink Menu Suwanee.pdf"
+  ],
+  "reviewNotes": [
+    "The 175 entries imported from the supplied menus remain unchanged. These six legacy categories contain 86 additional entries absent from the supplied pages.",
+    "These categories are shared with Midtown. Remove Suwanee from their category locations and scope; preserve all records and Midtown assignments. Items inherit availability through their parent category."
+  ],
+  "categories": [
+    {
+      "slug": "drink-zero-proof",
+      "items": [
+        "Fountain Drinks",
+        "Sweet or Unsweet Tea",
+        "Hot Tea",
+        "Ramune",
+        "Taiwanese Soda",
+        "Saratoga Water",
+        "Flavored Mojito",
+        "Ube Cream Matcha",
+        "Piña Colada",
+        "Brazilian Limade",
+        "Hibiscus Mai Tai"
+      ]
+    },
+    {
+      "slug": "drink-craft-cocktails",
+      "items": [
+        "Soufflé Espresso Martini",
+        "Guava Lychee Gin & Tonic",
+        "Cranberry Orange Mule",
+        "Oolong Whisperer",
+        "Dark Harvest",
+        "Crimson Bloom",
+        "Moonlit Hare",
+        "Lavender Lady",
+        "Yuzu Sake Mojito",
+        "Midnight Stallion",
+        "Velvet Dawn",
+        "Banana Republic",
+        "General Chicken Beak",
+        "Red Retriever",
+        "Strawberry Matcha Martini"
+      ]
+    },
+    {
+      "slug": "drink-red-wine",
+      "items": [
+        "Austin Hope Cabernet Sauvignon",
+        "Duckhorn Decoy Cabernet",
+        "Duckhorn Cabernet Sauvignon",
+        "Caymus Cabernet Sauvignon",
+        "Duckhorn Decoy Pinot Noir",
+        "Louis Jadot Pinot Noir",
+        "Rebellious Red Blend",
+        "Hahn Merlot",
+        "Duckhorn Merlot",
+        "Michele Chiarlo Le Orme Barbera",
+        "Luigi Bosca Malbec",
+        "Château Saint André Corbin"
+      ]
+    },
+    {
+      "slug": "drink-white-sparkling",
+      "items": [
+        "Pine Ridge Sauvignon Blanc",
+        "Duckhorn Sauvignon Blanc",
+        "Frenzy Sauvignon Blanc",
+        "Kung Fu Girl Riesling",
+        "Shades of Blue Riesling",
+        "Louis Jadot Chardonnay",
+        "Daou Chardonnay",
+        "Pighin Pinot Grigio",
+        "Mezzacorona Moscato",
+        "Ruffino Prosecco",
+        "Tutto Mio Sweet Red"
+      ]
+    },
+    {
+      "slug": "drink-whiskey",
+      "items": [
+        "Glenlivet 12 / 15",
+        "Macallan 12 / 15 / 18",
+        "Balvenie 12",
+        "Johnnie Walker Black / Blue",
+        "Suntory Hibiki / Toki",
+        "Akashi Single Malt",
+        "Mars Shinshu Iwai 45",
+        "Nikka Coffey Grain",
+        "Four Roses / 1792 Bourbon",
+        "Elijah Craig / Woodford Reserve",
+        "Angel’s Envy Bourbon",
+        "Eagle Rare 10 Year",
+        "Bulleit Rye / Angel’s Envy Rye",
+        "Rémy Martin XO",
+        "Jameson 12 Year",
+        "Kavalan Select"
+      ]
+    },
+    {
+      "slug": "drink-spirits",
+      "items": [
+        "Tanqueray",
+        "Hendrick’s",
+        "Another Gin by Hendrick’s",
+        "Monkey 47",
+        "Bacardi",
+        "Tanduay Dark Rum",
+        "Ketel One",
+        "Tito’s Vodka",
+        "Haku",
+        "Grey Goose",
+        "Dulce Vida Blanco",
+        "Espolòn Blanco / Lalo",
+        "Don Julio Blanco",
+        "Mi Campo Reposado",
+        "Corralejo Reposado",
+        "Addictivo Añejo",
+        "Teremana Añejo",
+        "Don Julio 1942 Añejo",
+        "Clase Azul Reposado",
+        "Clase Azul Gold",
+        "Conejos Joven Oaxaca Mezcal"
+      ]
+    }
+  ]
+}
