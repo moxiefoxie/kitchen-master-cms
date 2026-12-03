@@ -1,0 +1,223 @@
+{
+  "key": "texas-menu-source-only-2026-12-03-v1",
+  "reviewNotes": [
+    "Owner requested removal of every menu entry absent from the supplied pages, superseding the prior decision to preserve other Frisco food sections.",
+    "Reviewed all 20 Southlake food pages, both nine-page drinks menus, Frisco dumpling and catering pages, and the kids and Southlake happy-hour images. All currently published Southlake entries are supported.",
+    "Keep Frisco main-menu dumplings only from its one supplied full-menu page; kids meals and catering remain in their documented categories and portions. No Frisco happy-hour menu was supplied.",
+    "Unpublish these specific entries and empty categories, retaining recoverable drafts. Do not delete or modify supported items, images, allergens, or Suwanee."
+  ],
+  "categories": [
+    {
+      "slug": "frisco-food-shareables",
+      "unpublishCategory": true,
+      "items": [
+        "Miso Glazed Brussel",
+        "Yuzu Truffle Fries",
+        "Crispy Eggplant With Miso Sauce",
+        "Yuzu Lemon Pepper (Wet)",
+        "Black Pepper Fried Chicken"
+      ]
+    },
+    {
+      "slug": "frisco-food-appetizers",
+      "unpublishCategory": true,
+      "items": [
+        "Sweet Glazed Riblets",
+        "Crab Rangoon (5pc)",
+        "Boom Boom Shrimp (7pc)",
+        "Chilled Cucumber Salad",
+        "Edamame",
+        "Wood Ear Salad",
+        "Egg Rolls | Vegetable /Or Chicken (2pc)",
+        "Fried Soft Shell Crab",
+        "Crispy Calamari",
+        "Chicken Nugget Bites"
+      ]
+    },
+    {
+      "slug": "frisco-food-house-soup-dumplings",
+      "unpublishCategory": true,
+      "items": [
+        "House Soup Dumplings | Berkshire Pork",
+        "House Soup Dumplings | Chicken",
+        "House Soup Dumplings | Shrimp & Pork",
+        "House Soup Dumplings | Crab & Pork",
+        "House Soup Dumplings | Truffle & Pork"
+      ]
+    },
+    {
+      "slug": "frisco-food-hand-made-dumplings",
+      "unpublishCategory": false,
+      "items": [
+        "Pan-Fried Buns",
+        "Teriyaki (3pc)",
+        "House Wontons | Vegetable/Chicken/Pork",
+        "Gua Bao | Crunchy Soft Shell Crab/ Braised Pork Belly",
+        "Scallion Pastry Or Raddish Pastry",
+        "Savory Beef Wrap"
+      ]
+    },
+    {
+      "slug": "frisco-food-noodle-soups",
+      "unpublishCategory": true,
+      "items": [
+        "Beef Noodle Soup | All Meat /Or Half & Half",
+        "Tofu Puff Vermicelli",
+        "Pork & Pickled Veggie Noodles",
+        "Wonton Noodles Soup"
+      ]
+    },
+    {
+      "slug": "frisco-food-non-soups-noodle",
+      "unpublishCategory": true,
+      "items": [
+        "Beef Rice Noodle",
+        "Szechuan Chili Wonton Noodles",
+        "Chili Sauce Noodles",
+        "Minced Pork Noodles",
+        "Umami Sesame Noodles"
+      ]
+    },
+    {
+      "slug": "frisco-food-noodle-choices",
+      "unpublishCategory": true,
+      "items": [
+        "Lo-Mein",
+        "Pad Thai",
+        "Stir-Fried Udon",
+        "Singapore Rice Noodles"
+      ]
+    },
+    {
+      "slug": "frisco-food-the-wok",
+      "unpublishCategory": true,
+      "items": [
+        "Kung Pao Chicken",
+        "Orange Chicken",
+        "General Tso's Chicken",
+        "Sesame Chicken",
+        "Mushroom Chicken",
+        "Red Pepper Chicken",
+        "Jalapeno Chicken",
+        "Honey Chicken",
+        "Broccoli Chicken",
+        "Cashew Chicken",
+        "Sweet & Sour Chicken",
+        "Garlic Chicken",
+        "Basil Chicken",
+        "Mongolian Beef",
+        "Green Pepper Beef",
+        "Jalapeno Beef",
+        "Broccoli Beef",
+        "Orange Beef",
+        "Black Pepper Steak",
+        "Salt & Pepper Chops",
+        "Twice Cooked Pork",
+        "Garlic Shredded Pork",
+        "Garlic Shrimp",
+        "Salt & Pepper Shrimp",
+        "Spicy Chili Shrimp",
+        "Honey Walnut Shrimp",
+        "Happy Family",
+        "Crispy Fish Filet",
+        "Ma Po Tofu",
+        "Crispy Tofu",
+        "Garlic Eggplant",
+        "Greens Delight",
+        "String Beans",
+        "Basil Tofu",
+        "Seasonal Vegetable"
+      ]
+    },
+    {
+      "slug": "frisco-food-soups",
+      "unpublishCategory": true,
+      "items": [
+        "Egg Drop Soup",
+        "Hot & Sour Soup",
+        "Pork Wonton Soup | Vegetable/Chicken/Pork"
+      ]
+    },
+    {
+      "slug": "frisco-food-fried-rice",
+      "unpublishCategory": true,
+      "items": [
+        "Vegetable",
+        "Chicken",
+        "Pork",
+        "Beef",
+        "Shrimp",
+        "Combination",
+        "Pineapple Seafood Fried Rice"
+      ]
+    },
+    {
+      "slug": "frisco-food-rice",
+      "unpublishCategory": true,
+      "items": [
+        "White Rice",
+        "Side Fried Rice",
+        "Brown Rice"
+      ]
+    },
+    {
+      "slug": "frisco-food-desserts",
+      "unpublishCategory": true,
+      "items": [
+        "Pan-Fried Red Bean Mochi",
+        "Custard Buns",
+        "Chocolate Dumplings",
+        "Golden Fried Buns"
+      ]
+    },
+    {
+      "slug": "frisco-food-lunch-specials",
+      "unpublishCategory": true,
+      "items": [
+        "Kung Pao Chicken",
+        "Orange Chicken",
+        "General’s Chicken",
+        "Jalapeno Chicken",
+        "Mushroom Chicken",
+        "Broccoli Chicken",
+        "Garlic Chicken",
+        "Sweet & Sour Chicken",
+        "Garlic Shredded Pork",
+        "Garlic String Beans",
+        "Green’s Delight",
+        "Spicy Chili Shrimp",
+        "Garlic Shrimp",
+        "Salt & Pepper Shrimp",
+        "Mongolian Beef",
+        "Green Pepper Beef",
+        "Jalapeno Beef",
+        "Broccoli Beef",
+        "Fried Rice",
+        "Lo Mein",
+        "Pad Thai"
+      ]
+    },
+    {
+      "slug": "happy-hour-bites-frisco",
+      "unpublishCategory": true,
+      "items": [
+        "Sea Salt Edamame",
+        "Scallion Pancake",
+        "Crab Rangoon",
+        "Yuzu Parmesan Truffle Fries",
+        "Taiwanese Chicken Bites"
+      ]
+    },
+    {
+      "slug": "happy-hour-sips-frisco",
+      "unpublishCategory": true,
+      "items": [
+        "Sapporo",
+        "House Sake",
+        "Flavored Mojito",
+        "Yuzu Sake Mojito",
+        "Oolong Whisperer"
+      ]
+    }
+  ]
+}

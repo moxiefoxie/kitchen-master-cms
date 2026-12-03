@@ -3,6 +3,7 @@ import { DRINK_CATEGORIES, HAPPY_HOUR_CATEGORIES, MENU_CATEGORIES } from './seed
 import { existsSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { applyTexasMenus } from './updates/applyTexasMenus';
+import { pruneTexasMenus } from './updates/pruneTexasMenus';
 
 const TEST_CONTACT_EMAIL = 'savannah@andrewandsavannahconsulting.com';
 const LEGACY_CONTACT_EMAIL = 'Management@kitchenmasterga.com';
@@ -976,5 +977,6 @@ export default {
       }
     }
     await applyTexasMenus(strapi);
+    await pruneTexasMenus(strapi);
   },
 };
