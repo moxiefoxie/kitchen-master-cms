@@ -7,21 +7,86 @@
     "displayName": "Menu Item",
     "description": "Food, drink, and happy-hour items. Select one or more Locations to control where each item appears."
   },
-  "options": { "draftAndPublish": true },
+  "options": {
+    "draftAndPublish": true
+  },
   "attributes": {
-    "name": { "type": "string", "required": true },
-    "price": { "type": "string", "required": true },
-    "description": { "type": "text" },
-    "tags": { "type": "json" },
-    "image": {"type": "media", "multiple": false, "allowedTypes": ["images"]},
-    "allergensReviewed": {"type": "boolean", "default": false, "description": "Optional internal verification flag. Website filters use the assigned allergens directly."},
-    "allergens": { "type": "relation", "relation": "manyToMany", "target": "api::allergen.allergen", "inversedBy": "items", "description": "Select every major allergen confirmed for this item. These selections appear as icons on the website." },
-    "restaurantScope": {"type": "enumeration", "enum": ["all", "suwanee", "frisco", "southlake", "midtown", "multiple"], "default": "all", "required": true, "description": "Legacy scope used only when Locations is empty. Prefer selecting restaurants in Locations."},
-    "locations": {"type": "relation", "relation": "manyToMany", "target": "api::location.location", "description": "Select one or more restaurants. Selected restaurants take precedence over the legacy Restaurant scope. Leave empty with scope all to share everywhere."},
-    "sortOrder": { "type": "integer", "default": 0 },
-    "category": { "type": "relation", "relation": "manyToOne", "target": "api::menu-category.menu-category", "inversedBy": "items" }
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "price": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "tags": {
+      "type": "json"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "allergensReviewed": {
+      "type": "boolean",
+      "default": false,
+      "description": "Mark true only after the owner/chef checks the complete recipe, options and cross-contact information. Unreviewed tags display as preliminary estimates."
+    },
+    "allergens": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::allergen.allergen",
+      "inversedBy": "items",
+      "description": "Known or preliminary estimated major allergens. Read Allergen notes, correct these selections, and mark Allergens reviewed only after kitchen verification."
+    },
+    "restaurantScope": {
+      "type": "enumeration",
+      "enum": [
+        "all",
+        "suwanee",
+        "frisco",
+        "southlake",
+        "midtown",
+        "multiple"
+      ],
+      "default": "all",
+      "required": true,
+      "description": "Legacy scope used only when Locations is empty. Prefer selecting restaurants in Locations."
+    },
+    "locations": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::location.location",
+      "description": "Select one or more restaurants. Selected restaurants take precedence over the legacy Restaurant scope. Leave empty with scope all to share everywhere."
+    },
+    "sortOrder": {
+      "type": "integer",
+      "default": 0
+    },
+    "category": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::menu-category.menu-category",
+      "inversedBy": "items"
+    },
+    "allergenNotes": {
+      "type": "text",
+      "description": "Preliminary estimate rationale and owner recipe/cross-contact review notes. Estimates are not verified allergy guidance."
+    }
   },
   "config": {
-    "layouts": { "list": ["name", "restaurantScope", "category", "allergens"] }
+    "layouts": {
+      "list": [
+        "name",
+        "restaurantScope",
+        "category",
+        "allergens"
+      ]
+    }
   }
 }

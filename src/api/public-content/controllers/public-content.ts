@@ -38,6 +38,11 @@ export default {
       strapi.documents('api::happening.happening').findMany({ status, sort: ['featured:desc', 'priority:desc', 'sortOrder:asc'], limit: 100, populate: ['locations', 'image'] }),
     ]);
 
-    ctx.body = { locations, settings, menuCategories, pages, homepageSections, campaigns, happenings, preview: validPreview };
+    // Review rationale is internal CMS content, not public menu copy.
+    const publicMenus = menuCategories.map((category: any) => ({ ...category, items: (category.items || []).map((item: any) => {
+      const { allergenNotes, ...publicItem } = item;
+      return publicItem;
+    }) }));
+    ctx.body = { locations, settings, menuCategories: publicMenus, pages, homepageSections, campaigns, happenings, preview: validPreview };
   },
 };

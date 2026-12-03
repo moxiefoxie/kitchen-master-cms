@@ -4,7 +4,7 @@ const SUB = 'plugin::insiders.subscriber';
 const RUN = 'plugin::insiders.campaign';
 const ACCOUNT = 'plugin::magic-mail.email-account';
 const TEMPLATE = 'plugin::magic-mail.email-template';
-const SENDER = 'savannah@andrewandsavannahconsulting.com';
+const SENDER = process.env.WEBSITE_SENDER_EMAIL || 'savannah@andrewandsavannahconsulting.com';
 const ADDRESS = '3131 Lawrenceville-Suwanee Rd, Ste B5, Suwanee, GA 30024';
 const hidden = { 'content-manager': { visible: false }, 'content-type-builder': { visible: false } };
 function schema(singular, plural, displayName, attributes) {
@@ -53,7 +53,7 @@ module.exports = {
     }
     const accounts = await strapi.db.query(ACCOUNT).findMany({ limit: 1 });
     if (!accounts.length) await strapi.plugin('magic-mail').service('account-manager').createAccount({
-      name: 'Kitchen Master — Savannah', provider: 'smtp', description: 'Connect Google Workspace with an app password, or switch to Gmail OAuth. Activate after connecting.',
+      name: 'Kitchen Master website sender', provider: 'smtp', description: 'Connect Google Workspace with an app password, or switch to Gmail OAuth. Activate after connecting.',
       fromEmail: SENDER, fromName: 'Kitchen Master', replyTo: SENDER, isActive: false, isPrimary: true,
       dailyLimit: 500, hourlyLimit: 100, config: { host: 'smtp.gmail.com', port: 587, secure: false, user: SENDER, pass: '' },
     });
@@ -183,9 +183,10 @@ module.exports = {
       async test(ctx) {
         const run = await db(RUN).findOne({ where: { documentId: ctx.request.body?.id } });
         if (!run) return ctx.notFound();
-        if (!await activeAccount()) { ctx.status = 503; ctx.body = { error: { message: 'Connect the Google account in MagicMail first.' } }; return; }
+        const account = await activeAccount();
+        if (!account) { ctx.status = 503; ctx.body = { error: { message: 'Connect the sending account in MagicMail first.' } }; return; }
         const rendered = withFooter(run.rendered, `${siteUrl()}/insiders/unsubscribe`, ADDRESS);
-        await router().send({ to: SENDER, ...rendered, subject: `[TEST] ${rendered.subject}`, type: 'transactional', enableTracking: false }, { queue: true, source: 'insiders-test', idempotencyKey: `preview:${run.documentId}` });
+        await router().send({ to: account.fromEmail, ...rendered, subject: `[TEST] ${rendered.subject}`, type: 'transactional', enableTracking: false }, { queue: true, source: 'insiders-test', idempotencyKey: `preview:${run.documentId}` });
         ctx.body = { ok: true };
       },
       async send(ctx) {
