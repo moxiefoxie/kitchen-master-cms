@@ -19,7 +19,8 @@
     "audit:security": "npm audit --json",
     "audit:gate": "node scripts/audit-gate.mjs",
     "test": "node --test tests/*.test.cjs tests/*.test.mjs",
-    "test:smoke": "node scripts/smoke.cjs"
+    "test:smoke": "npm run test:integration && node scripts/smoke.cjs",
+    "test:integration": "node --test tests/integration/*.test.cjs"
   },
   "dependencies": {
     "@strapi/database": "^5.65.0",

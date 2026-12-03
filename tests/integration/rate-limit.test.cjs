@@ -1,5 +1,5 @@
 const test=require('node:test');const assert=require('node:assert/strict');
-const knex=require('knex');const {consumeRateLimit}=require('../src/plugins/insiders/server/rate-limit');
+const knex=require('knex');const {consumeRateLimit}=require('../../src/plugins/insiders/server/rate-limit');
 test('shared SQL limiter handles concurrent callers, isolates keys, and expires identifiers',async()=>{
  const db=knex({client:'better-sqlite3',connection:{filename:':memory:'},useNullAsDefault:true});
  try{
