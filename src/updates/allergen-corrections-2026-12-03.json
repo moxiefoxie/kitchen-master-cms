@@ -1,0 +1,69 @@
+{
+  "key": "allergen-soft-drink-corrections-2026-12-03-v1",
+  "items": [
+    {
+      "documentId": "h904i73cmb4pypyra01pkbmc",
+      "name": "Fountain Drink",
+      "description": "Refillable \u00b7 Coke \u00b7 Coke Zero \u00b7 Sprite \u00b7 Lemonade \u00b7 Blue Powerade \u00b7 Diet Coke \u00b7 Orange Fanta \u00b7 Barq\u2019s Root Beer \u00b7 Dr. Pepper",
+      "price": "3.00",
+      "allergens": [],
+      "notes": "PRELIMINARY ESTIMATE \u2014 not kitchen verified. Root beer is a soft drink; no wheat tag can be inferred from its name. Verify individual brands and shared equipment. Absence of a tag does not mean allergen-free.",
+      "locations": [
+        "southlake"
+      ],
+      "categorySlug": "southlake-drink-soft-drinks",
+      "previousAllergens": [
+        "wheat"
+      ],
+      "previousNotes": "PRELIMINARY ESTIMATE \u2014 not kitchen verified. Likely wheat in wrapper, noodle, batter, sauce or beer; verify recipe/brand. Optional proteins, sauces, garnishes, drink brands and shared equipment need owner/chef review. Absence of a tag does not mean allergen-free."
+    },
+    {
+      "documentId": "nlvijd25e6f4mgxom4cqwxmr",
+      "name": "Taiwanese Soda",
+      "description": "Honey Wintermelon \u00b7 Apple Sidra \u00b7 Taiwanese Root Beer",
+      "price": "4.50",
+      "allergens": [],
+      "notes": "PRELIMINARY ESTIMATE \u2014 not kitchen verified. Root beer is a soft drink; no wheat tag can be inferred from its name. Verify individual brands and shared equipment. Absence of a tag does not mean allergen-free.",
+      "locations": [
+        "southlake"
+      ],
+      "categorySlug": "southlake-drink-soft-drinks",
+      "previousAllergens": [
+        "wheat"
+      ],
+      "previousNotes": "PRELIMINARY ESTIMATE \u2014 not kitchen verified. Likely wheat in wrapper, noodle, batter, sauce or beer; verify recipe/brand. Optional proteins, sauces, garnishes, drink brands and shared equipment need owner/chef review. Absence of a tag does not mean allergen-free."
+    },
+    {
+      "documentId": "ft1pnsce954qptohsvw9g9c3",
+      "name": "Taiwanese Soda",
+      "description": "Honey Wintermelon \u00b7 Apple Soda \u00b7 Taiwanese Root Beer",
+      "price": "4.5",
+      "allergens": [],
+      "notes": "PRELIMINARY ESTIMATE \u2014 not kitchen verified. Root beer is a soft drink; no wheat tag can be inferred from its name. Verify individual brands and shared equipment. Absence of a tag does not mean allergen-free.",
+      "locations": [
+        "frisco"
+      ],
+      "categorySlug": "frisco-drink-soft-drinks",
+      "previousAllergens": [
+        "wheat"
+      ],
+      "previousNotes": "PRELIMINARY ESTIMATE \u2014 not kitchen verified. Likely wheat in wrapper, noodle, batter, sauce or beer; verify recipe/brand. Optional proteins, sauces, garnishes, drink brands and shared equipment need owner/chef review. Absence of a tag does not mean allergen-free."
+    },
+    {
+      "documentId": "fxtlxwhqyoqyszad8acf8jvh",
+      "name": "Bottled/Can Soda",
+      "description": "Abita Root Beer - $4.50 \u00b7 Ginger Ale - $3.50",
+      "price": "4.5 / 3.5",
+      "allergens": [],
+      "notes": "PRELIMINARY ESTIMATE \u2014 not kitchen verified. Root beer is a soft drink; no wheat tag can be inferred from its name. Verify individual brands and shared equipment. Absence of a tag does not mean allergen-free.",
+      "locations": [
+        "frisco"
+      ],
+      "categorySlug": "frisco-drink-soft-drinks",
+      "previousAllergens": [
+        "wheat"
+      ],
+      "previousNotes": "PRELIMINARY ESTIMATE \u2014 not kitchen verified. Likely wheat in wrapper, noodle, batter, sauce or beer; verify recipe/brand. Optional proteins, sauces, garnishes, drink brands and shared equipment need owner/chef review. Absence of a tag does not mean allergen-free."
+    }
+  ]
+}
