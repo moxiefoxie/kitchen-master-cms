@@ -1,5 +1,6 @@
 'use strict';
 const { cleanEmail, validEmail, sameSecret, tokenFor, tokenId, hash, escape, withFooter } = require('./helpers');
+const { consumeRateLimit } = require('./rate-limit');
 const SUB = 'plugin::insiders.subscriber';
 const RUN = 'plugin::insiders.campaign';
 const ACCOUNT = 'plugin::magic-mail.email-account';
@@ -11,6 +12,7 @@ function schema(singular, plural, displayName, attributes) {
   return { schema: { kind: 'collectionType', collectionName: `km_insiders_${plural}`, info: { singularName: singular, pluralName: plural, displayName }, options: { draftAndPublish: false }, pluginOptions: hidden, attributes } };
 }
 const contentTypes = {
+  'rate-bucket': schema('rate-bucket', 'rate-buckets', 'Website rate bucket', { bucketKey: { type:'string', unique:true, required:true, private:true }, hits: { type:'integer', required:true }, expiresAt: { type:'datetime', required:true } }),
   subscriber: schema('subscriber', 'subscribers', 'Insiders subscriber', {
     email: { type: 'email', required: true, unique: true },
     preferredLocation: { type: 'string', required: true },
@@ -28,6 +30,8 @@ const contentTypes = {
     leaseUntil: { type: 'datetime' },
   }),
 };
+contentTypes['rate-bucket'].schema.collectionName = 'km_website_rate_buckets';
+contentTypes['rate-bucket'].schema.indexes = [{ name:'km_website_rate_key_unique', columns:['bucket_key'], type:'unique' }, { name:'km_website_rate_expiry', columns:['expires_at'] }];
 const adminPolicies = ['admin::isAuthenticatedAdmin', { name: 'admin::hasPermissions', config: { actions: ['plugin::insiders.manage'] } }];
 const adminRoute = (method, path, handler) => ({ method, path, handler: `main.${handler}`, config: { policies: adminPolicies } });
 const websiteRoute = (path, handler) => ({ method: 'POST', path, handler: `main.${handler}`, config: { auth: false, policies: ['plugin::insiders.website'] } });
@@ -36,7 +40,7 @@ module.exports = {
   policies: { website(ctx) { return sameSecret(ctx.request.headers['x-website-mail-token'], process.env.WEBSITE_MAIL_TOKEN); } },
   routes: {
     admin: { type: 'admin', routes: [adminRoute('GET', '/overview', 'overview'), adminRoute('POST', '/prepare', 'prepare'), adminRoute('POST', '/test', 'test'), adminRoute('POST', '/send', 'send'), adminRoute('POST', '/subscriber/:id/unsubscribe', 'adminUnsubscribe')] },
-    'content-api': { type: 'content-api', routes: [websiteRoute('/website/subscribe', 'subscribe'), websiteRoute('/website/email', 'email'), websiteRoute('/website/unsubscribe', 'unsubscribe')] },
+    'content-api': { type: 'content-api', routes: [websiteRoute('/website/authorize', 'authorize'), websiteRoute('/website/subscribe', 'subscribe'), websiteRoute('/website/email', 'email'), websiteRoute('/website/unsubscribe', 'unsubscribe')] },
   },
   async register({ strapi }) {
     await strapi.service('admin::permission').actionProvider.registerMany([{ section: 'plugins', displayName: 'Manage Insiders subscribers and campaigns', uid: 'manage', pluginName: 'insiders' }]);
@@ -103,6 +107,15 @@ module.exports = {
       return router().send({ to: subscriber.email, ...withFooter(rendered, url, ADDRESS), unsubscribeUrl: url, type: 'marketing', enableTracking: false }, { queue: true, source: 'kitchen-master-insiders', idempotencyKey: key });
     }
     return {
+      async authorize(ctx) {
+        const key=ctx.request.body?.key;
+        ctx.set('Cache-Control','no-store');
+        if(typeof key!=='string' || !/^[a-f0-9]{64}$/.test(key)) return ctx.badRequest('Invalid request identifier.');
+        const table=strapi.db.metadata.get('plugin::insiders.rate-bucket').tableName;
+        const allowed=await consumeRateLimit(strapi.db.connection,table,key);
+        ctx.status=allowed?200:429; if(!allowed)ctx.set('Retry-After','600');
+        ctx.body={ok:allowed};
+      },
       async overview(ctx) {
         const page = Math.max(1, Math.min(100000, Number(ctx.query.page) || 1));
         const search = String(ctx.query.search || '').slice(0, 254);

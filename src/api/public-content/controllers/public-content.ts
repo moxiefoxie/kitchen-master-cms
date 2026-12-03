@@ -1,9 +1,13 @@
 import type { Context } from 'koa';
+import { publicContent } from '../../../utils/public-content';
+import { timingSafeEqual } from 'node:crypto';
 
 export default {
   async index(ctx: Context) {
     const requestedPreview = ctx.query.preview === '1';
-    const validPreview = requestedPreview && Boolean(process.env.PREVIEW_SECRET) && ctx.query.previewSecret === process.env.PREVIEW_SECRET;
+    const supplied = typeof ctx.query.previewSecret === 'string' ? ctx.query.previewSecret : '';
+    const expected = process.env.PREVIEW_SECRET || '';
+    const validPreview = requestedPreview && Boolean(expected) && Buffer.byteLength(supplied) === Buffer.byteLength(expected) && timingSafeEqual(Buffer.from(supplied), Buffer.from(expected));
     if (requestedPreview && !validPreview) { ctx.status = 401; ctx.body = { error: 'Invalid preview secret' }; return; }
     if (validPreview) ctx.set('Cache-Control', 'private, no-store');
     const status = validPreview ? 'draft' : 'published';
@@ -22,9 +26,9 @@ export default {
         populate: {
           items: {
             sort: ['sortOrder:asc'],
-            populate: { allergens: { sort: ['sortOrder:asc'] }, locations: true, image: true },
+            populate: { allergens: { fields: ['name', 'slug', 'shortLabel'], sort: ['sortOrder:asc'] }, locations: { fields: ['slug'] }, image: true },
           },
-          locations: true,
+          locations: { fields: ['slug'] },
         },
       } as any),
       strapi.documents('api::site-page.site-page').findMany({
@@ -38,11 +42,10 @@ export default {
       strapi.documents('api::happening.happening').findMany({ status, sort: ['featured:desc', 'priority:desc', 'sortOrder:asc'], limit: 100, populate: ['locations', 'image'] }),
     ]);
 
-    // Review rationale is internal CMS content, not public menu copy.
-    const publicMenus = menuCategories.map((category: any) => ({ ...category, items: (category.items || []).map((item: any) => {
-      const { allergenNotes, ...publicItem } = item;
-      return publicItem;
-    }) }));
-    ctx.body = { locations, settings, menuCategories: publicMenus, pages, homepageSections, campaigns, happenings, preview: validPreview };
+    const payload = publicContent({ locations, settings, menuCategories, pages, homepageSections, campaigns, happenings, preview: validPreview });
+    // Compact JSON also avoids framework indentation multiplying cache entry size.
+    ctx.type = 'application/json';
+    ctx.set('Cache-Control', validPreview ? 'private, no-store' : 'public, max-age=60');
+    ctx.body = JSON.stringify(payload);
   },
 };

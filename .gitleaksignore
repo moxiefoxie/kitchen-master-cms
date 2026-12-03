@@ -1,0 +1,6 @@
+# Reviewed false positives: migration identifiers, campaign dismissal ID and example-only placeholder.
+ef20bc776f9a29e66edb27557c90d9b197494630:tests/launch-smoke.cjs:generic-api-key:24
+ef20bc776f9a29e66edb27557c90d9b197494630:tests/launch-smoke.cjs:generic-api-key:28
+ef20bc776f9a29e66edb27557c90d9b197494630:src/updates/preliminary-allergens-2026-12-03.json:generic-api-key:2
+4289d6d7cc77ce18caeb2368cb70123d6d170886:.env.example:generic-api-key:25
+dd663ace5c4fd408b5a9fa3e4ae23b3983b8eee8:src/index.ts:generic-api-key:676

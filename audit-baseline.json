@@ -1,0 +1,26 @@
+{
+  "reviewedAt": "2026-12-03",
+  "rationale": "the documented, unsuppressed mitigations in docs/security-backports.md",
+  "advisories": [
+    {
+      "url": "https://github.com/advisories/GHSA-wrjc-x8rr-h8h6",
+      "severity": "moderate"
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-337j-9hxr-rhxg",
+      "severity": "moderate"
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-7m2v-44vx-v55w",
+      "severity": "moderate"
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-x8j4-g9rr-8j87",
+      "severity": "high"
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-mrhx-c7xc-m3w5",
+      "severity": "high"
+    }
+  ]
+}
