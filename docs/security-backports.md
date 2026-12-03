@@ -36,3 +36,17 @@ On a Strapi/router/Koa upgrade: check official advisories, perform a clean insta
 - [Zod bounded-collection fix](https://github.com/colinhacks/zod/commit/a0ebf970f2d752e5f58527cd2942ff48be4f46bd)
 
 The backports retain the upstream API and existing package versions; upstream code remains under its package's MIT license. Our Strapi login input validation is a local hardening change, not represented as an upstream Strapi patch.
+
+
+## Cloud dependency consistency (December 3, 2026)
+
+The new build-time audit caught Cloud-injected Lodash versions absent from the
+repository's clean install. Root overrides pin `lodash` and `lodash-es` to 4.18.1,
+the patched versions already used locally, so Cloud-added providers also resolve
+them safely. The two Cloud-only advisories (GHSA-r5fr-rjxr-66jc and
+GHSA-xxjr-mmjv-4gpg) are **not** added to the accepted baseline. The gate prints
+affected package names/paths for future environment-specific findings.
+
+SQLite integration tests run in `npm run test:smoke` on GitHub CI. Cloud removes
+the SQLite driver for its PostgreSQL environment, so its `prebuild` runs the
+24 database-independent tests plus the same dependency gate.
