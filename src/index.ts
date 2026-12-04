@@ -5,6 +5,7 @@ import { resolve } from 'node:path';
 import { applyTexasMenus } from './updates/applyTexasMenus';
 import { pruneTexasMenus } from './updates/pruneTexasMenus';
 import { applyPreliminaryAllergens } from './updates/applyPreliminaryAllergens';
+import { applyOwnerInformation } from './updates/applyOwnerInformation';
 import { pruneSuwaneeMenus } from './updates/pruneSuwaneeMenus';
 
 const TEST_CONTACT_EMAIL = 'savannah@andrewandsavannahconsulting.com';
@@ -67,7 +68,7 @@ const locations = [
     name: 'Suwanee', slug: 'suwanee', state: 'Georgia',
     address: '3131 Lawrenceville-Suwanee Rd, Ste B5', city: 'Suwanee, GA 30024',
     phone: '470-589-1112', latitude: 34.0236, longitude: -84.0519,
-    locationStatus: 'open', hours: 'Tue–Fri 4:30–10 · Sat 11–10 · Sun 12–9:30',
+    locationStatus: 'open', hours: 'Mon closed · Tue–Fri 4:30–10 PM · Sat 11 AM–10 PM · Sun noon–9:30 PM',
     orderUrl: 'https://order.toasttab.com/online/kitchen-master-bistro-2-3131-lawrenceville-suwanee-rd-b5',
     instagramUrl: 'https://www.instagram.com/kitchenmaster.ga/',
     googleReviewsUrl: 'https://www.google.com/maps/search/?api=1&query=Kitchen%20Master%20Suwanee',
@@ -84,7 +85,7 @@ const locations = [
     name: 'Frisco', slug: 'frisco', state: 'Texas', address: '9285 Preston Rd',
     city: 'Frisco, TX 75033', phone: '469-362-8001', latitude: 33.1548354,
     longitude: -96.8039115, locationStatus: 'open',
-    hours: 'Mon–Thu 11–2:30, 4:30–9 · Fri–Sat until 9:30',
+    hours: 'Mon–Thu 11 AM–2:30 PM, 4:30–9 PM · Fri 11 AM–2:30 PM, 4:30–9:30 PM · Sat 11 AM–9:30 PM · Sun 11 AM–8:30 PM',
     instagramUrl: 'https://www.instagram.com/kitchenmaster.tx/',
     googleReviewsUrl: 'https://www.google.com/maps/search/?api=1&query=Kitchen%20Master%20Frisco',
     googleRating: 4.3, googleReviewCount: '1,000+ Google reviews',
@@ -100,7 +101,7 @@ const locations = [
   {
     name: 'Southlake', slug: 'southlake', state: 'Texas', address: '3311 E State Hwy 114',
     city: 'Southlake, TX 76092', phone: '214-724-5600', latitude: 32.9369978,
-    longitude: -97.1029086, locationStatus: 'open', hours: 'Tue–Thu 11–9 · Fri–Sat 11–10',
+    longitude: -97.1029086, locationStatus: 'open', hours: 'Mon closed · Tue–Thu 11 AM–9 PM · Fri–Sat 11 AM–10 PM · Sun 11 AM–9 PM',
     instagramUrl: 'https://www.instagram.com/kitchenmaster.southlake/',
     googleReviewsUrl: 'https://maps.google.com/?cid=264549353339550442',
     // Verified on this Google listing on 2026-11-09; curated excerpts, editable in CMS.
@@ -982,5 +983,6 @@ export default {
     await pruneTexasMenus(strapi);
     await pruneSuwaneeMenus(strapi);
     await applyPreliminaryAllergens(strapi);
+    await applyOwnerInformation(strapi);
   },
 };

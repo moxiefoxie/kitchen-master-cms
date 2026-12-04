@@ -118,3 +118,28 @@ test('production sender transfer runs once and preserves an active account', asy
     else process.env.KITCHEN_MASTER_MAIL_ACCOUNT_TRANSFER = previous;
   }
 });
+
+test('restaurant form CC comes only from CMS and never leaks into franchise or another restaurant', async () => {
+  const sent = [];
+  const locations = [{ slug: 'suwanee', contactEmail: 'management@example.com', privateDiningEmail: 'management@example.com', hiringEmail: 'management@example.com', formCcEmails: ['admin@example.com', 'cheng@example.com'] }, { slug: 'frisco', contactEmail: 'frisco@example.com', privateDiningEmail: 'frisco@example.com', hiringEmail: 'frisco@example.com' }];
+  const strapi = {
+    documents: () => ({ findMany: async () => locations, findFirst: async () => ({ franchiseEmail: 'admin@example.com' }) }),
+    db: { query: () => ({ findOne: async () => ({ isActive: true }) }) },
+    plugin: () => ({ service: () => ({ send: async message => { sent.push(message); return { status: 'queued' }; } }) }),
+  };
+  const controller = plugin.controllers.main({ strapi });
+  async function send(form, slug, to) {
+    const ctx = { request: { body: { to, cc: ['attacker@example.com'], bcc: ['attacker@example.com'], subject: 'Test', html: 'Test', text: 'Test', tags: [{ name: 'form', value: form }, { name: 'location', value: slug }] } }, badRequest(message) { this.status = 400; this.body = message; } };
+    await controller.email(ctx); return ctx;
+  }
+  for (const form of ['contact', 'private-dining', 'careers']) {
+    assert.equal((await send(form, 'suwanee', 'management@example.com')).body.ok, true);
+    assert.deepEqual(sent.at(-1).cc, ['admin@example.com', 'cheng@example.com']);
+    assert.equal(sent.at(-1).bcc, undefined);
+  }
+  await send('contact', 'frisco', 'frisco@example.com'); assert.equal(sent.at(-1).cc, undefined);
+  await send('franchise', 'suwanee', 'admin@example.com'); assert.equal(sent.at(-1).cc, undefined);
+  const count = sent.length;
+  assert.equal((await send('careers', 'frisco', 'management@example.com')).status, 400);
+  assert.equal(sent.length, count);
+});

@@ -159,12 +159,22 @@ module.exports = {
         const [locations, settings] = await Promise.all([strapi.documents('api::location.location').findMany({ status: 'published' }), strapi.documents('api::site-setting.site-setting').findFirst({ status: 'published' })]);
         const allowed = new Set([settings?.contactEmail, settings?.franchiseEmail, ...locations.flatMap(l => [l.contactEmail, l.privateDiningEmail, l.hiringEmail])].map(cleanEmail));
         if (!validEmail(to) || !allowed.has(to)) return ctx.badRequest('Recipient is not configured for a website form.');
+        // CC is chosen exclusively from CMS settings for the matching restaurant
+        // and form. Never accept caller-supplied cc/bcc or copy franchise inquiries.
+        const tags = Array.isArray(message.tags) ? message.tags : [];
+        const form = tags.find(tag => tag?.name === 'form')?.value;
+        const slug = tags.find(tag => tag?.name === 'location')?.value;
+        const recipientField = { contact: 'contactEmail', 'private-dining': 'privateDiningEmail', careers: 'hiringEmail' }[form];
+        const location = recipientField && locations.find(location => location.slug === slug);
+        if (recipientField && (!location || cleanEmail(location[recipientField] || location.contactEmail) !== to)) return ctx.badRequest('Form recipient does not match the restaurant.');
+        const cc = location && Array.isArray(location.formCcEmails) ? [...new Set(location.formCcEmails.map(cleanEmail))].filter(address => address !== to) : [];
+        if (cc.length > 10 || cc.some(address => !validEmail(address))) return ctx.badRequest('Restaurant CC settings need correction.');
         if (typeof message.subject !== 'string' || message.subject.length > 600 || /[\r\n]/.test(message.subject) || typeof message.html !== 'string' || message.html.length > 200000 || typeof message.text !== 'string' || message.text.length > 200000) return ctx.badRequest('Invalid email content.');
         if (message.replyTo && !validEmail(cleanEmail(message.replyTo))) return ctx.badRequest('Invalid reply address.');
         const attachments = message.attachments || [];
         if (!Array.isArray(attachments) || attachments.length > 1 || attachments.some(a => typeof a.filename !== 'string' || a.filename.length > 255 || !/\.(pdf|doc|docx)$/i.test(a.filename) || typeof a.content !== 'string' || a.content.length > 14 * 1024 * 1024 || !/^[A-Za-z0-9+/]*={0,2}$/.test(a.content))) return ctx.badRequest('Invalid attachment.');
         if (!await activeAccount()) { ctx.status = 503; ctx.body = { error: 'Connect the sending account in Strapi MagicMail first.' }; return; }
-        const result = await router().send({ to, subject: message.subject, html: message.html, text: message.text, replyTo: cleanEmail(message.replyTo) || undefined, attachments: attachments.map(a => ({ filename: a.filename, content: Buffer.from(a.content, 'base64') })), type: 'transactional', enableTracking: false }, { queue: true, source: 'kitchen-master-forms', idempotencyKey: `form:${hash(String(message.idempotencyKey || JSON.stringify(message)))}` });
+        const result = await router().send({ to, ...(cc.length ? { cc } : {}), subject: message.subject, html: message.html, text: message.text, replyTo: cleanEmail(message.replyTo) || undefined, attachments: attachments.map(a => ({ filename: a.filename, content: Buffer.from(a.content, 'base64') })), type: 'transactional', enableTracking: false }, { queue: true, source: 'kitchen-master-forms', idempotencyKey: `form:${hash(String(message.idempotencyKey || JSON.stringify(message)))}` });
         ctx.body = { ok: true, queued: true, status: result.status };
       },
       async unsubscribe(ctx) {
