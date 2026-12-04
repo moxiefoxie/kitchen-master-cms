@@ -50,3 +50,9 @@ affected package names/paths for future environment-specific findings.
 SQLite integration tests run in `npm run test:smoke` on GitHub CI. Cloud removes
 the SQLite driver for its PostgreSQL environment, so its `prebuild` runs the
 24 database-independent tests plus the same dependency gate.
+
+## December 4, 2026 release check
+
+Pinned DOMPurify to 3.5.1 after the release gate caught GHSA-qm7q-q8h9-jg8q and GHSA-hrxw-jjj6-2g2j in Strapi content-manager. The patched release removes both new findings; the existing five upstream advisories remain tracked by the unchanged baseline. This is not a clean raw audit.
+
+Sources: https://github.com/advisories/GHSA-qm7q-q8h9-jg8q and https://github.com/advisories/GHSA-hrxw-jjj6-2g2j.

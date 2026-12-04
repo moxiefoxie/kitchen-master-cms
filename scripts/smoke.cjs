@@ -23,6 +23,23 @@ if(!process.argv.includes('--worker')){
   const published=await get('/api/kitchen-master-content');assert.equal(published.status,200);
   const text=await published.text();const data=JSON.parse(text);
   assert.ok(data.locations.length>=3);assert.ok(data.menuCategories.length>0);
+  const suwanee=data.locations.find(l=>l.slug==='suwanee');
+  assert.equal(suwanee.contactEmail,'management@kitchenmasterga.com');
+  assert.deepEqual(suwanee.hiringRoles,['Server','Host','Line Cook','Prep Cook','Server Assistant']);
+  assert.match(suwanee.privateDiningCapacity,/48 guests/);
+  assert.equal(suwanee.formCcEmails,undefined); // routing-only data is not exposed publicly
+  assert.equal(data.settings.franchiseEmail,'admin@kitchenmasterga.com');
+  const {applyOwnerInformation}=require('../dist/src/updates/applyOwnerInformation');
+  const ownerStore=app.store({type:'core',name:'kitchen-master-owner-updates'});
+  const ownerKey='owner-info-2026-12-04-v1-suwanee';
+  const ownerFlag=await ownerStore.get({key:ownerKey});assert.ok(ownerFlag);
+  await applyOwnerInformation(app);assert.deepEqual(await ownerStore.get({key:ownerKey}),ownerFlag);
+  await app.documents('api::location.location').update({documentId:suwanee.documentId,data:{heroTitle:'Unpublished owner draft'}});
+  await ownerStore.delete({key:ownerKey});
+  await applyOwnerInformation(app);
+  assert.notEqual((await app.documents('api::location.location').findOne({documentId:suwanee.documentId,status:'published'})).heroTitle,'Unpublished owner draft');
+  assert.equal((await app.documents('api::location.location').findOne({documentId:suwanee.documentId,status:'draft'})).heroTitle,'Unpublished owner draft');
+  assert.equal(await ownerStore.get({key:ownerKey}),null);
   const encodedBytes=Buffer.byteLength(Buffer.from(text).toString('base64'));
   assert.ok(encodedBytes<1_500_000,`CMS cache entry budget: ${encodedBytes} bytes`);
   assert.equal(data.preview,false);assert.match(published.headers.get('cache-control'),/public/);
