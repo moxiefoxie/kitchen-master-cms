@@ -34,12 +34,17 @@ if(!process.argv.includes('--worker')){
   const ownerKey='owner-info-2026-12-04-v1-suwanee';
   const ownerFlag=await ownerStore.get({key:ownerKey});assert.ok(ownerFlag);
   await applyOwnerInformation(app);assert.deepEqual(await ownerStore.get({key:ownerKey}),ownerFlag);
-  await app.documents('api::location.location').update({documentId:suwanee.documentId,data:{heroTitle:'Unpublished owner draft'}});
+  await app.documents('api::location.location').update({documentId:suwanee.documentId,data:{heroTitle:'Unpublished owner draft',contactEmail:'draft@example.test'}});
   await ownerStore.delete({key:ownerKey});
   await applyOwnerInformation(app);
   assert.notEqual((await app.documents('api::location.location').findOne({documentId:suwanee.documentId,status:'published'})).heroTitle,'Unpublished owner draft');
   assert.equal((await app.documents('api::location.location').findOne({documentId:suwanee.documentId,status:'draft'})).heroTitle,'Unpublished owner draft');
-  assert.equal(await ownerStore.get({key:ownerKey}),null);
+  assert.ok(await ownerStore.get({key:ownerKey}));
+  for(const status of ['draft','published'])assert.equal((await app.documents('api::location.location').findOne({documentId:suwanee.documentId,status})).contactEmail,'management@kitchenmasterga.com');
+  // A completed one-time migration must not reset later owner edits.
+  await app.documents('api::location.location').update({documentId:suwanee.documentId,data:{contactEmail:'later-owner-edit@example.test'}});
+  await applyOwnerInformation(app);
+  assert.equal((await app.documents('api::location.location').findOne({documentId:suwanee.documentId,status:'draft'})).contactEmail,'later-owner-edit@example.test');
   const encodedBytes=Buffer.byteLength(Buffer.from(text).toString('base64'));
   assert.ok(encodedBytes<1_500_000,`CMS cache entry budget: ${encodedBytes} bytes`);
   assert.equal(data.preview,false);assert.match(published.headers.get('cache-control'),/public/);
