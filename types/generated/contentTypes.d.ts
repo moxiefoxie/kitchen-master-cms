@@ -692,6 +692,10 @@ export interface ApiLocationLocation extends Struct.CollectionTypeSchema {
   attributes: {
     address: Schema.Attribute.String & Schema.Attribute.Required;
     city: Schema.Attribute.String & Schema.Attribute.Required;
+    comingSoonAccent: Schema.Attribute.String;
+    comingSoonDescription: Schema.Attribute.Text;
+    comingSoonLabel: Schema.Attribute.String;
+    comingSoonTitle: Schema.Attribute.String;
     contactEmail: Schema.Attribute.Email & Schema.Attribute.Required;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &

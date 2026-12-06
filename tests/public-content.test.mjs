@@ -18,3 +18,14 @@ test('public projection preserves menus, scopes and media but drops private fiel
 test('empty menus and unpublished preview state are not replaced with defaults',()=>{
  const result=publicContent({menuCategories:[],preview:true});assert.deepEqual(result.menuCategories,[]);assert.equal(result.preview,true);assert.equal(result.settings,null);
 });
+
+test('coming-soon copy reaches the website without exposing internal location fields', () => {
+ const copy = { comingSoonLabel:'Opening this spring', comingSoonTitle:'See you', comingSoonAccent:'soon, Atlanta.', comingSoonDescription:'A new table in {{location}}.' };
+ for (const preview of [false, true]) {
+  const result = publicContent({ locations:[{slug:'midtown',locationStatus:'coming-soon',...copy,newsletterAccountName:'internal-account'}], preview });
+  for (const [field, value] of Object.entries(copy)) assert.equal(result.locations[0][field], value);
+  assert.equal(result.locations[0].locationStatus, 'coming-soon');
+  assert.equal(result.locations[0].newsletterAccountName, undefined);
+  assert.equal(result.preview, preview);
+ }
+});
