@@ -61,7 +61,8 @@ Sources: https://github.com/advisories/GHSA-qm7q-q8h9-jg8q and https://github.co
 
 The deployment gate found GHSA-3924-r96c-gp9w in minimatch 11.0.8 and
 GHSA-c6wh-w8c3-cv3g in the legacy glob 7 dependency of BroadcastChannel 3.
-Pin minimatch 11.0.10 and BroadcastChannel 5.5.1. The latter removes the
+Pin minimatch 11.0.10 and BroadcastChannel 5.5.1, with its Babel runtime
+pinned to the existing patched 7.29.7 to avoid reintroducing GHSA-968p-4wvh-cqc8. The latter removes the
 rimraf 3/glob 7 dependency chain while retaining the constructor, postMessage,
 and onmessage API used by React Query 3's experimental broadcast adapter.
 Its leader-election API change is not used by that adapter. The compatibility
