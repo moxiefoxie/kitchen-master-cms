@@ -56,3 +56,19 @@ the SQLite driver for its PostgreSQL environment, so its `prebuild` runs the
 Pinned DOMPurify to 3.5.1 after the release gate caught GHSA-qm7q-q8h9-jg8q and GHSA-hrxw-jjj6-2g2j in Strapi content-manager. The patched release removes both new findings; the existing five upstream advisories remain tracked by the unchanged baseline. This is not a clean raw audit.
 
 Sources: https://github.com/advisories/GHSA-qm7q-q8h9-jg8q and https://github.com/advisories/GHSA-hrxw-jjj6-2g2j.
+
+## December 6, 2026 release check
+
+The deployment gate found GHSA-3924-r96c-gp9w in minimatch 11.0.8 and
+GHSA-c6wh-w8c3-cv3g in the legacy glob 7 dependency of BroadcastChannel 3.
+Pin minimatch 11.0.10 and BroadcastChannel 5.5.1. The latter removes the
+rimraf 3/glob 7 dependency chain while retaining the constructor, postMessage,
+and onmessage API used by React Query 3's experimental broadcast adapter.
+Its leader-election API change is not used by that adapter. The compatibility
+regression exercises bidirectional cache updates and removal through the real
+React Query adapter. The minimatch regression verifies that a prototype option
+cannot poison later case-sensitive matches. The audit baseline is unchanged.
+
+Sources: [minimatch advisory](https://github.com/advisories/GHSA-3924-r96c-gp9w),
+[glob advisory](https://github.com/advisories/GHSA-c6wh-w8c3-cv3g), and
+[BroadcastChannel changelog](https://github.com/pubkey/broadcast-channel/blob/master/CHANGELOG.md).
