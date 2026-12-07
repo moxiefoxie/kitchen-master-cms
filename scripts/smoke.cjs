@@ -45,6 +45,35 @@ if(!process.argv.includes('--worker')){
   await app.documents('api::location.location').update({documentId:suwanee.documentId,data:{contactEmail:'later-owner-edit@example.test'}});
   await applyOwnerInformation(app);
   assert.equal((await app.documents('api::location.location').findOne({documentId:suwanee.documentId,status:'draft'})).contactEmail,'later-owner-edit@example.test');
+  // The demo import changes only Midtown's video relation, including published
+  // media, without publishing unrelated draft copy or replacing fallback images.
+  const {applyMidtownHeroVideo}=require('../dist/src/updates/applyMidtownHeroVideo');
+  const demoKey='midtown-hero-video-demo-2026-12-07-v1';
+  const midtown=data.locations.find(l=>l.slug==='midtown');
+  assert.equal(midtown.heroVideo.mime,'video/mp4');
+  assert.ok(midtown.heroImage.url);
+  for(const other of data.locations.filter(l=>l.slug!=='midtown'))assert.equal(other.heroVideo,null);
+  const videoId=(await ownerStore.get({key:demoKey})).mediaId;
+  const uid='api::location.location';
+  const readVersion=status=>app.documents(uid).findOne({documentId:midtown.documentId,status,populate:['heroImage','heroVideo']});
+  const beforePublished=await readVersion('published');
+  await app.documents(uid).update({documentId:midtown.documentId,data:{heroTitle:'Unpublished Midtown copy'}});
+  const rows=[await readVersion('draft'),await readVersion('published')];
+  for(const row of rows)await app.db.query(uid).update({where:{id:row.id},data:{heroVideo:null}});
+  await ownerStore.delete({key:demoKey});
+  await applyMidtownHeroVideo(app);
+  assert.equal((await readVersion('published')).heroTitle,beforePublished.heroTitle);
+  assert.equal((await readVersion('draft')).heroTitle,'Unpublished Midtown copy');
+  for(const status of ['draft','published']){
+   const row=await readVersion(status);
+   assert.equal(row.heroImage.id,beforePublished.heroImage.id);
+   assert.equal(row.heroVideo.id,videoId);
+  }
+  assert.equal(await app.db.query('plugin::upload.file').count({where:{name:'midtown-sushi-fire-demo-2026-12-07.mp4'}}),1);
+  // Owner removal after import must survive subsequent starts.
+  for(const row of rows)await app.db.query(uid).update({where:{id:row.id},data:{heroVideo:null}});
+  await applyMidtownHeroVideo(app);
+  for(const status of ['draft','published'])assert.equal((await readVersion(status)).heroVideo,null);
   const encodedBytes=Buffer.byteLength(Buffer.from(text).toString('base64'));
   assert.ok(encodedBytes<1_500_000,`CMS cache entry budget: ${encodedBytes} bytes`);
   assert.equal(data.preview,false);assert.match(published.headers.get('cache-control'),/public/);

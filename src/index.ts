@@ -6,6 +6,7 @@ import { applyTexasMenus } from './updates/applyTexasMenus';
 import { pruneTexasMenus } from './updates/pruneTexasMenus';
 import { applyPreliminaryAllergens } from './updates/applyPreliminaryAllergens';
 import { applyOwnerInformation } from './updates/applyOwnerInformation';
+import { applyMidtownHeroVideo } from './updates/applyMidtownHeroVideo';
 import { pruneSuwaneeMenus } from './updates/pruneSuwaneeMenus';
 
 const TEST_CONTACT_EMAIL = 'savannah@andrewandsavannahconsulting.com';
@@ -984,5 +985,6 @@ export default {
     await pruneSuwaneeMenus(strapi);
     await applyPreliminaryAllergens(strapi);
     await applyOwnerInformation(strapi);
+    await applyMidtownHeroVideo(strapi);
   },
 };
