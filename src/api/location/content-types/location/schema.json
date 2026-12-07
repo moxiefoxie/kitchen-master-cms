@@ -47,6 +47,7 @@
     "heroAccent": { "type": "string" },
     "heroDescription": { "type": "text" },
     "heroImage": { "type": "media", "multiple": false, "allowedTypes": ["images"], "description": "Homepage background shown when this restaurant is selected. Overrides the global Home image." },
+    "heroVideo": { "type": "media", "multiple": false, "allowedTypes": ["videos"], "description": "Optional muted, looping background video for this location, open or coming soon. Keep Hero Image as the loading and playback fallback. A short, compressed MP4 (H.264) is recommended. Save and publish to go live." },
     "gallery": { "type": "media", "multiple": true, "allowedTypes": ["images"] },
     "seoTitle": { "type": "string" },
     "seoDescription": { "type": "text" },

@@ -29,3 +29,19 @@ test('coming-soon copy reaches the website without exposing internal location fi
   assert.equal(result.preview, preview);
  }
 });
+
+
+test('optional hero videos and fallback images are public for open and coming-soon locations', () => {
+ for (const locationStatus of ['open', 'coming-soon']) {
+  for (const preview of [false, true]) {
+   const result = publicContent({ locations:[{slug:'test',locationStatus,
+    heroImage:{url:'/uploads/fallback.webp',mime:'image/webp'},
+    heroVideo:{url:'/uploads/hero.mp4',mime:'video/mp4',width:1920,height:1080,provider_metadata:{secret:'private'},createdBy:{email:'private'}}}], preview });
+   assert.deepEqual(result.locations[0].heroVideo,{url:'/uploads/hero.mp4',mime:'video/mp4',width:1920,height:1080});
+   assert.equal(result.locations[0].heroImage.url,'/uploads/fallback.webp');
+   assert.equal(result.preview,preview);
+   assert.ok(!JSON.stringify(result).includes('private'));
+  }
+ }
+ assert.equal(publicContent({locations:[{slug:'image-only'}]}).locations[0].heroVideo,null);
+});
