@@ -16,7 +16,7 @@ export default {
         status,
         sort: ['sortOrder:asc'],
         limit: 100,
-        populate: ['heroImage', 'gallery'],
+        populate: ['heroImage', 'heroVideo', 'gallery'],
       }),
       strapi.documents('api::site-setting.site-setting').findFirst({ status }),
       strapi.documents('api::menu-category.menu-category').findMany({

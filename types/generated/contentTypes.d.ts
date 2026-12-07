@@ -717,6 +717,7 @@ export interface ApiLocationLocation extends Struct.CollectionTypeSchema {
     heroEyebrow: Schema.Attribute.String;
     heroImage: Schema.Attribute.Media<'images'>;
     heroTitle: Schema.Attribute.String;
+    heroVideo: Schema.Attribute.Media<'videos'>;
     hiringEmail: Schema.Attribute.Email & Schema.Attribute.Required;
     hiringRoles: Schema.Attribute.JSON;
     hours: Schema.Attribute.Text;
